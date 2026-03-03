@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全球小型核電廠 (SMR) 發展現況</title>
+
+    <!-- 引入 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- 引入樣式表 -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 引入 Three.js 和 Globe.gl -->
+    <script src="//unpkg.com/three"></script>
+    <script src="//unpkg.com/globe.gl"></script>
+</head>
+
+<body>
+    <div id="ui-container">
+        <header>
+            <h1>全球 SMR 發展地圖</h1>
+            <p>探索各國「小型模組化反應爐 (Small Modular Reactors)」之最新佈局與指標性專案。</p>
+        </header>
+
+        <div class="legend">
+            <div class="legend-item">
+                <span class="color-box"
+                    style="background: rgba(0, 255, 204, 0.8); box-shadow: 0 0 10px #00ffcc;"></span>
+                <span>規劃與研發中</span>
+            </div>
+            <div class="legend-item">
+                <span class="color-box"
+                    style="background: rgba(255, 0, 128, 0.8); box-shadow: 0 0 10px #ff0080;"></span>
+                <span>批准或建設中</span>
+            </div>
+        </div>
+
+        <!-- 新增左下角控制面板 -->
+        <div class="control-panel">
+            <h3>技術篩選 (Filter by Tech)</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-tech="all">全部顯示 (All)</button>
+                <button class="filter-btn" data-tech="LWR">輕水反應爐 (LWR / PWR / BWR)</button>
+                <button class="filter-btn" data-tech="HTGR">高溫氣冷堆 (HTGR)</button>
+                <button class="filter-btn" data-tech="LFR">液態金屬 / 快堆 (LFR / LMFR)</button>
+                <button class="filter-btn" data-tech="MSR">熔鹽反應爐 (MSR)</button>
+                <button class="filter-btn" data-tech="Micro">微型反應爐 (Microreactor)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D 畫布容器 -->
+    <div id="globeViz"></div>
+
+    <!-- 引入主程式 -->
+    <script src="script.js"></script>
+</body>
+
+</html>
